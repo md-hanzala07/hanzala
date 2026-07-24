@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://22vfkdfxqomw"]
+
+[ext_resource type="Script" uid="uid://c18v6us1548w" path="res://core/Game.gd" id="1"]
+[ext_resource type="PackedScene" path="res://audio/MusicPlayer.tscn" id="2"]
+[ext_resource type="Material" path="res://vfx/fog_background.material" id="3"]
+[ext_resource type="Script" uid="uid://ds7ix7yg5of2y" path="res://vfx/Fog.gd" id="4"]
+[ext_resource type="Script" uid="uid://ckc32vnu17h4c" path="res://core/LevelLoader.gd" id="5"]
+[ext_resource type="PackedScene" path="res://actors/player/Player.tscn" id="6"]
+[ext_resource type="Material" path="res://vfx/fog_foreground.material" id="7"]
+[ext_resource type="PackedScene" path="res://vfx/TransitionColor.tscn" id="8"]
+[ext_resource type="Script" uid="uid://cjqh3niwxf7a8" path="res://interface/Interface.gd" id="9"]
+[ext_resource type="PackedScene" path="res://interface/gui/player/PlayerGUI.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://interface/menus/shop/ShopMenu.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://interface/menus/pause/PauseMenu.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://interface/gui/lifebar/LifebarsBuilder.tscn" id="13"]
+
+[node name="Game" type="Node" unique_id=1512136128]
+process_mode = 1
+script = ExtResource("1")
+
+[node name="MusicPlayer" parent="." unique_id=148195145 instance=ExtResource("2")]
+bus = &"Music"
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1889271565]
+layer = -100
+
+[node name="red" type="ColorRect" parent="Background" unique_id=1279110475]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.87058824, 0.015686275, 0, 1)
+
+[node name="BackgroundFog" type="ColorRect" parent="Background" unique_id=205036387]
+material = ExtResource("3")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("4")
+
+[node name="LevelLoader" type="Node" parent="." unique_id=1702607965]
+process_mode = 1
+script = ExtResource("5")
+LEVEL_START = "res://levels/Grasslands.tscn"
+
+[node name="Player" parent="LevelLoader" unique_id=1079409533 instance=ExtResource("6")]
+
+[node name="Overlays" type="CanvasLayer" parent="." unique_id=693183314]
+process_mode = 3
+layer = 50
+
+[node name="ForegroundFog" type="ColorRect" parent="Overlays" unique_id=457934524]
+visible = false
+material = ExtResource("7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("4")
+
+[node name="TransitionColor" parent="Overlays" unique_id=1782842864 instance=ExtResource("8")]
+anchors_preset = 15
+
+[node name="Interface" type="CanvasLayer" parent="." unique_id=619652002]
+process_mode = 3
+layer = 100
+script = ExtResource("9")
+
+[node name="PlayerGUI" parent="Interface" unique_id=1182209094 instance=ExtResource("10")]
+anchors_preset = 10
+
+[node name="ShopMenu" parent="Interface" unique_id=37441588 instance=ExtResource("11")]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+_sections_unfolded = ["Pause", "Theme"]
+
+[node name="PauseMenu" parent="Interface" unique_id=898208849 instance=ExtResource("12")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+_sections_unfolded = ["Pause", "Theme"]
+
+[node name="LifebarsBuilder" parent="Interface" unique_id=1491250056 instance=ExtResource("13")]
